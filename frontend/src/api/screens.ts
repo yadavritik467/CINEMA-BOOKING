@@ -27,6 +27,7 @@ export interface Screen {
   name: ScreenName
   seats: Seat[]
   movies: Movie[]
+  bookedSeatIds?: number[]
 }
 
 export const listScreens = async (): Promise<Screen[]> => {

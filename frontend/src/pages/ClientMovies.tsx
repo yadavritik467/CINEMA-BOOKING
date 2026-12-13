@@ -1,6 +1,6 @@
 import { Clock, Film, ImageOff, Ticket } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import { listMovies } from '../api/movies'
 import type { Movie } from '../api/screens'

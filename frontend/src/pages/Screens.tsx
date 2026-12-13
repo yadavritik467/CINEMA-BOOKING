@@ -73,6 +73,10 @@ const Screens = () => {
           <p className="text-xs text-slate-500">
             Max 4 screens (A, B, C, D). Each screen has 4 rows x 10 seats.
           </p>
+          <span className="mt-1 inline-flex items-center gap-1.5 text-[11px] text-slate-500">
+            <span className="h-3 w-3 rounded border border-red-200 bg-red-100" />
+            Booked seats
+          </span>
         </div>
 
         {screens.length < SCREEN_NAMES.length ? (
@@ -117,7 +121,9 @@ const Screens = () => {
         </div>
       ) : (
         <div className="grid gap-4 xl:grid-cols-2">
-          {screens.map((screen) => (
+          {screens.map((screen) => {
+            const bookedSeatIds = new Set(screen.bookedSeatIds ?? [])
+            return (
             <div
               key={screen.id}
               className="rounded-xl border border-slate-200 bg-white p-5"
@@ -151,11 +157,22 @@ const Screens = () => {
                               'number' in (seat as object)
                                 ? (seat as { number: number }).number
                                 : index + 1
+                            const seatId =
+                              'id' in (seat as object)
+                                ? (seat as { id: number }).id
+                                : -1
+                            const isBooked = bookedSeatIds.has(seatId)
                             return (
                               <div
                                 key={index}
-                                className="flex h-7 items-center justify-center rounded border border-slate-200 bg-slate-50 text-[10px] text-slate-500"
-                                title={`Seat ${row}${label}`}
+                                className={`flex h-7 items-center justify-center rounded border text-[10px] ${
+                                  isBooked
+                                    ? 'border-red-200 bg-red-100 text-red-600'
+                                    : 'border-slate-200 bg-slate-50 text-slate-500'
+                                }`}
+                                title={`Seat ${row}${label}${
+                                  isBooked ? ' · Booked' : ''
+                                }`}
                               >
                                 {label}
                               </div>
@@ -192,7 +209,8 @@ const Screens = () => {
                 )}
               </div>
             </div>
-          ))}
+          )
+        })}
         </div>
       )}
     </div>
