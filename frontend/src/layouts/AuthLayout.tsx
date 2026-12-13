@@ -9,9 +9,9 @@ interface AuthLayoutProps {
 }
 
 const highlights = [
-  'Collections and folders for every service',
-  'Reusable headers and environments',
-  'Responses you can inspect and replay',
+  'Create up to 4 screens with fixed seat pricing',
+  'Add movies with show time, duration and poster',
+  'Manage everything from one simple dashboard',
 ]
 
 const AuthLayout = ({ title, subtitle, children, footer }: AuthLayoutProps) => {
@@ -25,9 +25,9 @@ const AuthLayout = ({ title, subtitle, children, footer }: AuthLayoutProps) => {
             </span>
             <div>
               <p className="text-sm font-semibold tracking-tight">
-                API Testing Web
+                Cinema Booking
               </p>
-              <p className="text-xs text-slate-500">Build. Send. Inspect.</p>
+              <p className="text-xs text-slate-500">Screens. Movies. Seats.</p>
             </div>
           </div>
 
@@ -63,7 +63,7 @@ const AuthLayout = ({ title, subtitle, children, footer }: AuthLayoutProps) => {
                   POST
                 </span>
                 <code className="truncate text-sm text-slate-300">
-                  /api/v1/srop-login
+                  /api/v1/login
                 </code>
               </div>
 
@@ -74,7 +74,7 @@ const AuthLayout = ({ title, subtitle, children, footer }: AuthLayoutProps) => {
 
               <pre className="mt-4 overflow-x-auto rounded-lg bg-black/30 p-4 text-xs leading-6 text-slate-300">{`{
   "token": "eyJhbGciOiJIUzI1NiIs...",
-  "user": { "name": "Demo User" }
+  "user": { "name": "Admin", "role": "admin" }
 }`}</pre>
             </div>
 

@@ -1,17 +1,13 @@
 import ReactDOM from 'react-dom/client'
-import './interceptor/interceptor'
-import App from './App.tsx'
 import { BrowserRouter } from 'react-router-dom'
+import App from './App.tsx'
 import { AuthProvider } from './context/Auth.tsx'
-import { CollectionProvider } from './context/Collection.tsx'
-import { isProd } from './environments/environments.ts'
+import './interceptor/interceptor'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
-  <BrowserRouter basename={isProd ? '/api-testing-web' : '/'}>
+  <BrowserRouter>
     <AuthProvider>
-      <CollectionProvider>
-        <App />
-      </CollectionProvider>
+      <App />
     </AuthProvider>
   </BrowserRouter>
 )

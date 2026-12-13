@@ -1,7 +1,8 @@
 import { Eye, EyeOff } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
+import { useAuth } from '../context/Auth'
 import AuthLayout from '../layouts/AuthLayout'
 import { Field, SubmitButton } from '../ui/Field'
 
@@ -10,8 +11,9 @@ const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const Login = () => {
   const navigate = useNavigate()
   const location = useLocation()
+  const { login } = useAuth()
 
-  const [email, setEmail] = useState('demo@example.com')
+  const [email, setEmail] = useState('admin@example.com')
   const [password, setPassword] = useState('Password@123')
   const [showPassword, setShowPassword] = useState(false)
   const [errors, setErrors] = useState<{ email?: string; password?: string }>(
@@ -21,7 +23,7 @@ const Login = () => {
 
   const from =
     (location.state as { from?: { pathname?: string } } | null)?.from
-      ?.pathname ?? '/collection/1'
+      ?.pathname ?? '/'
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -50,17 +52,11 @@ const Login = () => {
   return (
     <AuthLayout
       title="Log in"
-      subtitle="Welcome back. Pick up where you left off and keep testing."
+      subtitle="Sign in to your account to manage your cinema bookings."
       footer={
-        <>
-          New here?{' '}
-          <Link
-            to="/signup"
-            className="font-semibold text-[#3167F2] hover:underline"
-          >
-            Create an account
-          </Link>
-        </>
+        <span className="text-xs text-slate-400">
+          Demo admin: admin@example.com / Password@123
+        </span>
       }
     >
       <form onSubmit={handleSubmit} noValidate className="space-y-4">
