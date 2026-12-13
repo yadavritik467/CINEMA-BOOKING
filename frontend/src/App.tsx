@@ -26,14 +26,14 @@ const App = () => {
       <ToastContainer position="top-right" />
       <Suspense fallback={<PageLoader />}>
         <Routes>
-          <Route path="/client" element={<ClientMovies />} />
-          <Route path="/client/movies/:movieId" element={<ClientSeats />} />
 
           <Route element={<PublicOnlyRoute />}>
             <Route path="/login" element={<Login />} />
           </Route>
 
           <Route element={<ProtectedRoute />}>
+          <Route path="/client" element={<ClientMovies />} />
+          <Route path="/client/movies/:movieId" element={<ClientSeats />} />
             <Route element={<AppLayout />}>
               <Route path="/screens" element={<Screens />} />
               <Route path="/movies" element={<Movies />} />

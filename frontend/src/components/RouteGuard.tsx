@@ -24,13 +24,17 @@ export const ProtectedRoute = () => {
 }
 
 export const PublicOnlyRoute = () => {
-  const { isAuthenticated, initializing } = useAuth()
+  const { isAuthenticated, initializing, user } = useAuth()
 
   if (initializing) {
     return <GuardLoader />
   }
 
-  if (isAuthenticated) {
+  if (isAuthenticated && user?.role === 'user') {
+    return <Navigate to="/client" replace />
+  }
+
+  if (isAuthenticated && user?.role !== 'user') {
     return <Navigate to="/" replace />
   }
 

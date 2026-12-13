@@ -4,11 +4,13 @@ import { Link, useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import { listMovies } from '../api/movies'
 import type { Movie } from '../api/screens'
+import { useAuth } from '../context/Auth'
 
 const ClientMovies = () => {
   const [movies, setMovies] = useState<Movie[]>([])
   const [loading, setLoading] = useState(true)
   const navigate = useNavigate()
+  const { logout } = useAuth()
 
   useEffect(() => {
     let active = true
@@ -46,12 +48,12 @@ const ClientMovies = () => {
               <p className="text-[11px] text-slate-400">Now showing</p>
             </div>
           </div>
-          <Link
-            to="/login"
+          <button
+            onClick={() => logout()}
             className="rounded-lg border border-white/15 px-3 py-2 text-xs font-medium text-slate-300 transition hover:bg-white/5"
           >
-            Admin login
-          </Link>
+            Logout
+          </button>
         </div>
       </header>
 
