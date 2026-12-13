@@ -11,6 +11,8 @@ const Login = lazy(() => import('./pages/Login'))
 const Screens = lazy(() => import('./pages/Screens'))
 const Movies = lazy(() => import('./pages/Movies'))
 const Home = lazy(() => import('./pages/Home'))
+const ClientMovies = lazy(() => import('./pages/ClientMovies'))
+const ClientSeats = lazy(() => import('./pages/ClientSeats'))
 
 const PageLoader = () => (
   <div className="flex h-screen items-center justify-center bg-slate-50">
@@ -24,6 +26,9 @@ const App = () => {
       <ToastContainer position="top-right" />
       <Suspense fallback={<PageLoader />}>
         <Routes>
+          <Route path="/client" element={<ClientMovies />} />
+          <Route path="/client/movies/:movieId" element={<ClientSeats />} />
+
           <Route element={<PublicOnlyRoute />}>
             <Route path="/login" element={<Login />} />
           </Route>

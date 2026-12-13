@@ -147,12 +147,48 @@ Movie.init(
   { sequelize, tableName: 'Cinema_App_movie' }
 )
 
+export class Booking extends Model<
+  InferAttributes<Booking>,
+  InferCreationAttributes<Booking>
+> {
+  declare id: CreationOptional<number>
+  declare movieId: ForeignKey<Movie['id']>
+  declare seatId: ForeignKey<Seat['id']>
+  declare amount: number
+  declare createdAt: CreationOptional<Date>
+
+  declare movie?: NonAttribute<Movie>
+  declare seat?: NonAttribute<Seat>
+}
+
+Booking.init(
+  {
+    id: { type: DataTypes.INTEGER, autoIncrement: true, primaryKey: true },
+    movieId: { type: DataTypes.INTEGER, allowNull: false },
+    seatId: { type: DataTypes.INTEGER, allowNull: false },
+    amount: { type: DataTypes.INTEGER, allowNull: false },
+    createdAt: DataTypes.DATE,
+  },
+  {
+    sequelize,
+    tableName: 'Cinema_App_booking',
+    updatedAt: false,
+    indexes: [{ unique: true, fields: ['movieId', 'seatId'] }],
+  }
+)
+
 Screen.hasMany(Seat, { foreignKey: 'screenId', as: 'seats', onDelete: 'CASCADE' })
 Seat.belongsTo(Screen, { foreignKey: 'screenId', as: 'screen' })
 
 Screen.hasMany(Movie, { foreignKey: 'screenId', as: 'movies', onDelete: 'CASCADE' })
 Movie.belongsTo(Screen, { foreignKey: 'screenId', as: 'screen' })
 
-export const models = { User, Screen, Seat, Movie }
+Movie.hasMany(Booking, { foreignKey: 'movieId', as: 'bookings', onDelete: 'CASCADE' })
+Booking.belongsTo(Movie, { foreignKey: 'movieId', as: 'movie' })
+
+Seat.hasMany(Booking, { foreignKey: 'seatId', as: 'bookings', onDelete: 'CASCADE' })
+Booking.belongsTo(Seat, { foreignKey: 'seatId', as: 'seat' })
+
+export const models = { User, Screen, Seat, Movie, Booking }
 
 export default models

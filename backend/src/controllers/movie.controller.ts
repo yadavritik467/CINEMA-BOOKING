@@ -1,5 +1,5 @@
 import type { Request, Response } from 'express'
-import { Movie, Screen } from '../models/index.js'
+import { Booking, Movie, Screen, Seat } from '../models/index.js'
 import { asyncHandler } from '../errors/asyncHandler.js'
 import { HttpError } from '../errors/httpError.js'
 import { sendResponse } from '../utils/sendResponse.js'
@@ -36,6 +36,48 @@ export const getMoviesHandler = asyncHandler(
 
     return sendResponse(res, 'Movies fetched', 200, {
       movies: movies.map(serializeMovie),
+    })
+  }
+)
+
+export const getMovieDetailHandler = asyncHandler(
+  async (req: Request, res: Response) => {
+    const movieId = Number(req.params.movieId)
+
+    if (!Number.isInteger(movieId) || movieId <= 0) {
+      throw new HttpError(400, 'Invalid movie id')
+    }
+
+    const movie = await Movie.findByPk(movieId, {
+      include: [{ model: Screen, as: 'screen', required: false }],
+    })
+
+    if (!movie) {
+      throw new HttpError(404, 'Movie not found')
+    }
+
+    const seats = await Seat.findAll({
+      where: { screenId: movie.screenId },
+      order: [
+        ['row', 'ASC'],
+        ['number', 'ASC'],
+      ],
+    })
+
+    const bookings = await Booking.findAll({
+      where: { movieId },
+      attributes: ['seatId'],
+    })
+
+    return sendResponse(res, 'Movie fetched', 200, {
+      movie: serializeMovie(movie),
+      seats: seats.map(({ id, row, number, price }) => ({
+        id,
+        row,
+        number,
+        price,
+      })),
+      bookedSeatIds: bookings.map((booking) => booking.seatId),
     })
   }
 )

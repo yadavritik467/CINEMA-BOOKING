@@ -6,6 +6,7 @@ import { connectRedis, disconnectRedis } from './db/redis.js'
 import { errorHandler } from './middleware/error.js'
 import { apiRateLimit, authRateLimit } from './middleware/rateLimit.js'
 import authRoutes from './routes/auth.js'
+import bookingRoutes from './routes/bookings.js'
 import movieRoutes from './routes/movies.js'
 import screenRoutes from './routes/screens.js'
 import logger from './utils/logger.js'
@@ -38,6 +39,7 @@ app.get('/', (_req, res) => {
 app.use('/api/v1', authRoutes)
 app.use('/api/v1/screens', screenRoutes)
 app.use('/api/v1/movies', movieRoutes)
+app.use('/api/v1/bookings', bookingRoutes)
 app.use(errorHandler)
 
 const start = async () => {

@@ -7,9 +7,7 @@ import {
 
 const router = Router()
 
-router.use(requireAuth)
-
 router.get('/', getScreensHandler)
-router.post('/', createScreenHandler)
+router.post('/', requireAuth, createScreenHandler)
 
 export default router
