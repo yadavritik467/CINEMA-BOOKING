@@ -1,0 +1,53 @@
+{
+  "name": "api_testing_web_backend",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "NODE_ENV=PROD node dist/index.js",
+    "dev": "NODE_ENV=DEV nodemon --legacy-watch --watch src --ext ts,json --signal SIGTERM --exec \"tsx src/index.ts\"",
+    "dev:tsx": "NODE_ENV=DEV tsx watch src/index.ts",
+    "format:check": "prettier . --check",
+    "format": "prettier --write .",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "build": "npx tsc",
+    "validate": "rimraf dist && rimraf logs && npm run format && npm run lint && npm run build",
+    "db:seed": "NODE_ENV=DEV tsx src/db/seed.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/cookie-parser": "^1.4.8",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
+    "eslint": "^9.39.5",
+    "prettier": "^3.10.2",
+    "rimraf": "^6.1.5",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.1",
+    "jsonwebtoken": "^9.0.2",
+    "nodemon": "^3.1.11",
+    "pg": "^8.13.1",
+    "pg-hstore": "^2.3.4",
+    "redis": "^4.7.0",
+    "sequelize": "^6.37.5",
+    "winston": "^3.19.0"
+  }
+}

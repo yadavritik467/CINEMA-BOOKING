@@ -1,0 +1,8 @@
+backend/dist
+backend/node_modules
+backend/logs
+frontend/dist
+frontend/node_modules
+.commandcode
+.env
+*.env
